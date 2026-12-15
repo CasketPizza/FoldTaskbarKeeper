@@ -1,0 +1,45 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <!-- The horns sweep out from the two hinged halves of a folded screen. -->
+    <path android:pathData="M26,30Q34,38 46,40L41,49Q31,46 26,30Z M82,30Q74,38 62,40L67,49Q77,46 82,30Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:startX="54" android:startY="31" android:endX="54" android:endY="47"
+                android:startColor="#FFFBE0" android:centerColor="#FFD170" android:endColor="#DD632F"/>
+        </aapt:attr>
+    </path>
+    <path android:fillColor="#FFF4BD" android:pathData="M26,30Q34,38 46,40L44,42Q32,39 26,30Z M82,30Q74,38 62,40L64,42Q76,39 82,30Z"/>
+    <path android:fillColor="#AB412C" android:pathData="M28,35Q33,42 43,44L41,49Q33,46 28,35Z M80,35Q75,42 65,44L67,49Q75,46 80,35Z"/>
+    <path android:fillColor="#190E26" android:pathData="M33,46L39,40L54,43L69,40L75,46L71,60L76,69L64,74L54,83L44,74L32,69L37,60Z"/>
+    <path android:pathData="M33,44L40,38L54,41L68,38L75,44L70,58L74,68L64,72L54,80L44,72L34,68L38,58Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:startX="54" android:startY="38" android:endX="54" android:endY="78"
+                android:startColor="#FF5E42" android:centerColor="#D5203E" android:endColor="#851644"/>
+        </aapt:attr>
+    </path>
+    <path android:fillColor="#9D1233" android:pathData="M54,41L68,38L75,44L70,58L74,68L64,72L54,80Z"/>
+    <path android:fillColor="#FF7850" android:pathData="M33,44L40,38L54,41L68,38L75,44L67,40L54,44L41,40Z"/>
+    <path android:fillColor="#FF4435" android:pathData="M54,44L67,40L75,44L68,45L54,54Z"/>
+    <path android:fillColor="#FF6740" android:pathData="M54,44L41,40L33,44L40,45L54,54Z"/>
+    <path android:fillColor="#651231" android:pathData="M54,44L56,48L54,55L52,48Z"/>
+    <path android:fillColor="#271028" android:pathData="M35,44Q44,46 53,54Q48,59 40,55Z M73,44Q64,46 55,54Q60,59 68,55Z"/>
+    <path android:fillColor="#FFB134" android:pathData="M39,48L51,54Q41,58 39,48Z M69,48L57,54Q67,58 69,48Z"/>
+    <path android:fillColor="#FFFBDC" android:pathData="M40,48.5L50,53.5Q42,55 40,48.5Z M68,48.5L58,53.5Q66,55 68,48.5Z"/>
+    <path android:fillColor="#FF6740" android:pathData="M38,54L44,59L35,62Z M70,54L64,59L73,62Z M43,69L54,73L65,69L54,79Z"/>
+    <path android:fillColor="#CD1D3D" android:pathData="M54,73L65,69L54,79Z"/>
+    <!-- A smaller pair of lower tusks, angled away from the dock. -->
+    <path android:fillColor="#FFDA83" android:pathData="M37,63Q32,69 26,74Q34,74 42,68Z M71,63Q76,69 82,74Q74,74 66,68Z"/>
+    <path android:fillColor="#C56A33" android:pathData="M26,74L38,67L42,68Q34,74 26,74Z M82,74L70,67L66,68Q74,74 82,74Z"/>
+    <path android:fillColor="#FFFACE" android:pathData="M26,74L33,67L35,68Z M82,74L75,67L73,68Z"/>
+    <!-- The dock is the mouth: four rounded app tiles and a divider. -->
+    <path android:fillColor="#100F20" android:strokeWidth="1.1" android:strokeColor="#FF7350"
+        android:pathData="M36,57Q54,59 72,57C80,56 80,69 73,70Q54,73 35,70C28,69 28,56 36,57Z"/>
+    <path android:fillColor="#60ABFF" android:pathData="M36,59.5H40Q42,59.5 42,61.5V65.5Q42,67.5 40,67.5H36Q34,67.5 34,65.5V61.5Q34,59.5 36,59.5Z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M35.7,63.3L38,61.2L40.3,63.3V65.6H38.6V64H37.4V65.6H35.7Z"/>
+    <path android:fillColor="#42D8B4" android:pathData="M46,60.2H50Q52,60.2 52,62.2V66.2Q52,68.2 50,68.2H46Q44,68.2 44,66.2V62.2Q44,60.2 46,60.2Z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M45.6,64Q45.6,62 48,62Q50.4,62 50.4,64Q50.4,66 48,66L46.4,66.9L46.6,65.7Q45.6,65 45.6,64Z"/>
+    <path android:fillColor="#958099" android:pathData="M53.6,61H54.4V67.5H53.6Z"/>
+    <path android:fillColor="#AE79FF" android:pathData="M58,60.2H62Q64,60.2 64,62.2V66.2Q64,68.2 62,68.2H58Q56,68.2 56,66.2V62.2Q56,60.2 58,60.2Z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M58.6,61.8L62.6,64.2L58.6,66.6Z"/>
+    <path android:fillColor="#FF9D3C" android:pathData="M68,59.5H72Q74,59.5 74,61.5V65.5Q74,67.5 72,67.5H68Q66,67.5 66,65.5V61.5Q66,59.5 68,59.5Z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M67.8,61.3H69.5V63H67.8Z M70.5,61.3H72.2V63H70.5Z M67.8,64H69.5V65.7H67.8Z M70.5,64H72.2V65.7H70.5Z"/>
+</vector>

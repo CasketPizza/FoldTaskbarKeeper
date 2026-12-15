@@ -1,0 +1,3 @@
+<resources>
+    <string name="description">Opens your chosen launcher when One UI Home appears. Listens for window changes from those two apps. Can briefly cover the transition in black. Cannot take screenshots, read the view hierarchy, filter keys or perform gestures. Pause in Fold Taskbar Keeper to edit One UI Home.</string>
+</resources>

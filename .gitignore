@@ -1,0 +1,34 @@
+# Build output, signing material and local backups
+/private/
+/backups/
+*.apk
+*.idsig
+*.jks
+*.keystore
+*.pass
+*.p12
+*.pem
+.env
+
+# Local device investigation and earlier previews
+/EXPERIMENTS.md
+/FINDINGS.md
+/PLAN.md
+/ROLLBACK.md
+/compare.py
+/navigation.py
+/probe.py
+/KeeperPanel.png
+/KeeperTile.png
+
+# Only the two typefaces used by the artwork generator are needed here.
+/tools/*
+!/tools/lettering/
+/tools/lettering/*
+!/tools/lettering/cinzel.ttf
+!/tools/lettering/cinzel.txt
+!/tools/lettering/uncialantiqua.ttf
+!/tools/lettering/uncialantiqua.txt
+__pycache__/
+.venv/
+.idea/

@@ -1,0 +1,5 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <!-- Broad cutouts keep the eyes and four app slots legible at QS size. -->
+    <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd"
+        android:pathData="M0.5,2Q4,4.8 7.5,5L12,6L16.5,5Q20,4.8 23.5,2Q22.6,6.6 19.9,8.8L19,12Q23.6,13 21,17.6L23.2,20.4L16.6,19L12,22.6L7.4,19L0.8,20.4L3,17.6Q0.4,13 5,12L4.1,8.8Q1.4,6.6 0.5,2Z M5.3,7.9L11.3,11.3Q6.4,12.7 5.3,7.9Z M18.7,7.9L12.7,11.3Q17.6,12.7 18.7,7.9Z M4.5,14H7.2V17H4.5Z M8.5,14H11.2V17H8.5Z M12.8,14H15.5V17H12.8Z M16.8,14H19.5V17H16.8Z"/>
+</vector>
