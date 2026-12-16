@@ -74,7 +74,8 @@ def bricks():
                 d.line((b,y+3,b,y+16),14)
                 d.line((a+2,y+18,b-2,y+18),15)
     v=np.array(wall)+grain(w,h,3)*1.4+grain(w,h,1)*.8
-    return rgb(v[:,:,None]*[1.05,1,.96]+[1,0,1])
+    # Shade the bricks like the bronze panel, at roughly half its brightness.
+    return rgb(v[:,:,None]*[1.25,1,.5]+[0,0,1])
 
 
 def plaque(name,kind):
@@ -143,7 +144,7 @@ def candle():
         d.line((j,57+i,50-j,57+i),['#ffdb64','#b87926','#462d0b','#775322','#412605','#271803'][i])
     d.polygon([(21,63),(29,63),(25,70)],'#a36722')
     d.line((22,63,25,69),'#ffe482')
-    return im
+    return im.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
 
 
 def lettering():
@@ -218,6 +219,8 @@ if __name__=='__main__':
         for x in range(0,im.width,field.width):
             im.paste(field,(x,y))
     im.alpha_composite(lettering(),(112,20))
-    for x in [70,279]:im.alpha_composite(candle(),(x,12))
+    left=candle()
+    im.alpha_composite(left,(70,12))
+    im.alpha_composite(left.transpose(Image.Transpose.FLIP_LEFT_RIGHT),(279,12))
     (ROOT/'private').mkdir(exist_ok=True)
     enlarged(im,2).save(ROOT/'private/dungeon.png')
