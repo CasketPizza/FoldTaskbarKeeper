@@ -247,18 +247,36 @@ public final class Panel extends Activity {
         return false;
     }
 
+    private void setupNote(int message) {
+        TextView note = text(getString(message), 19, MUTED);
+        note.setBreakStrategy(android.text.Layout.BREAK_STRATEGY_BALANCED);
+        note.setPadding(dp(8), dp(5), dp(8), dp(5));
+        vault.addView(note, MATCH, WRAP);
+    }
+
+    private void showSetup() {
+        if (launcherPicker != null) launcherPicker.dismiss();
+        TextView instruction = text(getString(R.string.setup_accessibility), 22, GOLD);
+        instruction.setPadding(dp(8), dp(6), dp(8), dp(12));
+        instruction.setBreakStrategy(android.text.Layout.BREAK_STRATEGY_BALANCED);
+        vault.addView(instruction, MATCH, WRAP);
+        vault.addView(action("Accessibility", 0, true, this::openAccessibility), MATCH, WRAP);
+        rule(vault);
+        TextView heading = text(getString(R.string.setup_shizuku_title), 22, GOLD);
+        heading.setAccessibilityHeading(true);
+        heading.setPadding(0, dp(7), 0, dp(2));
+        vault.addView(heading, MATCH, WRAP);
+        setupNote(R.string.setup_shizuku_benefit);
+        setupNote(R.string.setup_shizuku_enable);
+        setupNote(R.string.setup_shizuku_fallback);
+    }
+
     private void renderControls() {
         vault.removeCallbacks(expire);
         vault.removeAllViews();
         showingControls = connected();
         if (!showingControls) {
-            if (launcherPicker != null) launcherPicker.dismiss();
-            TextView instruction = text("In Accessibility, open Installed apps and turn on Fold Taskbar Keeper.",
-                    22, GOLD);
-            instruction.setPadding(dp(8), dp(6), dp(8), dp(15));
-            instruction.setBreakStrategy(android.text.Layout.BREAK_STRATEGY_BALANCED);
-            vault.addView(instruction, MATCH, WRAP);
-            vault.addView(action("Accessibility", 0, true, this::openAccessibility), MATCH, WRAP);
+            showSetup();
             return;
         }
         boolean paused = RedirectTile.paused(this);

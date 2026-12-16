@@ -30,7 +30,7 @@ The helper listens for task focus changes and checks the foreground task on unlo
 5. Select your launcher, then press **Home**. Square Home is preselected if available.
 
 <p align="center">
-  <img src="KeeperSetup.png" width="480" alt="Keeper’s first-run screen with instructions and one Accessibility button">
+  <img src="KeeperSetup.png" width="390" alt="First-run instructions, the Accessibility button and an explanation of optional Shizuku mode">
 </p>
 
 ## Everyday controls
