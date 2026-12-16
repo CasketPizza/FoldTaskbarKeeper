@@ -227,7 +227,7 @@ def shizuku_familiar():
 
 
 def glyphs():
-    save(shizuku_familiar(),'shizuku',3)
+    save(shizuku_familiar(),'shizuku',2)
     colors={'k':'100905','g':'65391a','o':'c6781f','y':'ffdf6b','w':'fff8c0','r':'bb2208',
             'a':'ff6021','b':'374056','s':'899898','h':'cbd1bf','e':'8bd65a','l':'396221','p':'582231'}
     art={
