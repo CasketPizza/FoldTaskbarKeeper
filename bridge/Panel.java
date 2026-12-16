@@ -147,12 +147,14 @@ public final class Panel extends Activity {
         sw.setMinHeight(dp(54));
         sw.setButtonDrawable(null);
         sw.setBackground(new RippleDrawable(ColorStateList.valueOf(0x66FFC866), sprite(R.drawable.well), null));
-        sw.setPadding(dp(12), dp(7), dp(9), dp(7));
+        Drawable icon = sprite(glyph);
+        int inset = (dp(54) - icon.getIntrinsicWidth()) / 2;
+        sw.setPadding(inset, dp(7), dp(9), dp(7));
         StateListDrawable check = new StateListDrawable();
         check.addState(new int[]{android.R.attr.state_checked}, sprite(R.drawable.checked));
         check.addState(new int[]{}, sprite(R.drawable.unchecked));
-        sw.setCompoundDrawablesRelativeWithIntrinsicBounds(sprite(glyph), null, check, null);
-        sw.setCompoundDrawablePadding(dp(14));
+        sw.setCompoundDrawablesRelativeWithIntrinsicBounds(icon, null, check, null);
+        sw.setCompoundDrawablePadding(inset + dp(2));
         sw.setChecked(prefs.getBoolean(key, initial));
         vault.addView(sw, MATCH, WRAP);
         if (detail != null) {
@@ -315,7 +317,7 @@ public final class Panel extends Activity {
         rule(vault);
         toggle("Inner screen", R.drawable.book, "inner", true, null);
         toggle("Cover screen", R.drawable.phone, "cover", true, null);
-        toggle("Shizuku mode", R.drawable.emerald, ShizukuMode.KEY, false, null);
+        toggle("Shizuku mode", R.drawable.shizuku, ShizukuMode.KEY, false, null);
         caption(vault, prefs.getBoolean(ShizukuMode.KEY, false)
                 ? ShizukuMode.status() : "Optional early Home and unlock detection.");
         LinearLayout times = box(false);

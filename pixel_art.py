@@ -168,7 +168,66 @@ def lettering():
     return im
 
 
+def shizuku_familiar():
+    # A tilted ivory familiar peeking over a cut lapis hexagon.
+    colors = {
+        'k':'100a0b','d':'402434','m':'795040','o':'be7528','g':'f1ab3e',
+        'y':'ffdc76','w':'fffbd9','i':'efdfbb','s':'b5a68e','b':'726888',
+        'r':'af3221','a':'ff7650','n':'111538','v':'292669','p':'4643a5',
+        'l':'686bd6','c':'58caff','h':'c5ffff'
+    }
+    gem = sprite([
+        '....mgggggggggom....',
+        '...myyllllllllgom...',
+        '...gycllllllllpom...',
+        '..myllpppppplppvom..',
+        '..gllpppppplpppvpm..',
+        '.mylpppppplppppvvom.',
+        '.glpppppplppppvvvpm.',
+        'mylppppplpppppvvvvom',
+        'ogppppplpppppvvvvvoo',
+        'movvvvvvvvvvvvvvvvom',
+        '.ogvvvvvvvvvvvvvvgm.',
+        '.movvvvvvvvvvvvvvom.',
+        '..movvvvvvvvvvvvom..',
+        '..movvvvvvvvvvvvom..',
+        '...movvvvvvvvvvom...',
+        '...moovvvvvvvogom...',
+        '....mooooooooomm....'
+    ], colors)
+    cat = sprite([
+        '....kk..................',
+        '....kyyk................',
+        '...kywwyk...............',
+        '...kywgiik..............',
+        '...kwmroywk.............',
+        '...kwdaaiiyyyk..........',
+        '..kywmdswwwwigykk....kk.',
+        '.kywwiwwwwiiiwwiyykyyyk.',
+        '.kwiiwwwwiiiisiiwwwwwyk.',
+        'kywwkkkiwiwiisiiwmroiyk.',
+        'kwiikhvkwwwwiiisdaaiyk..',
+        'kyiskcckiwwiwwimsrmsk...',
+        'kyiwbkkbiiwiwwiibmsik...',
+        'kiikkwiiikdiiskkkbsik...',
+        'kyskkkkiwkmwiskhvkisk...',
+        'kyidkwwkkkwiiskcckbsk...',
+        'kyiskwikkkkkkibkkbisk...',
+        '.kgsikkddkkywkkwiisgk...',
+        '..kysikrrrdkwkiissok....',
+        '..kgosikrrdkkissbok.....',
+        '....kysikkkiissbgk......',
+        '.....kogissssbgok.......',
+        '.......kmooogmk.........'
+    ], colors)
+    im=Image.new('RGBA',(24,24))
+    im.alpha_composite(gem,(4,0))
+    im.alpha_composite(cat,(0,1))
+    return im
+
+
 def glyphs():
+    save(shizuku_familiar(),'shizuku',3)
     colors={'k':'100905','g':'65391a','o':'c6781f','y':'ffdf6b','w':'fff8c0','r':'bb2208',
             'a':'ff6021','b':'374056','s':'899898','h':'cbd1bf','e':'8bd65a','l':'396221','p':'582231'}
     art={
