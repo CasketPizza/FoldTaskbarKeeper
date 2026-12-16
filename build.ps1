@@ -58,7 +58,7 @@ $sources = (Get-ChildItem bridge -Filter '*.java').FullName
 run "$jdk\javac.exe" -encoding UTF-8 --release 17 -classpath "$jar;$annotations;$out\stubs;$($libs -join ';')" -d "$out\classes" "$gen\R.java" "$gen\ITaskWatch.java" @sources
 run "$jdk\jar.exe" cf "$out\classes.jar" -C "$out\classes" .
 run "$bt\d8.bat" --min-api 34 --lib $jar --classpath "$out\stubs" --output "$out\dex" "$out\classes.jar" @libs
-run "$jdk\jar.exe" uf "$out\base.apk" -C "$out\dex" classes.dex
+run "$jdk\jar.exe" uf "$out\base.apk" -C "$out\dex" classes.dex LICENSE
 run "$bt\zipalign.exe" -f 4 "$out\base.apk" "$out\aligned.apk"
 run "$bt\apksigner.bat" sign --ks $key --ks-pass "file:$passwordFile" --out "$out\FoldTaskbarKeeper.apk" "$out\aligned.apk"
 run "$bt\apksigner.bat" verify --verbose "$out\FoldTaskbarKeeper.apk"
