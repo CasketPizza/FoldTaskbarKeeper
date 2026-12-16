@@ -160,6 +160,11 @@ public final class Panel extends Activity {
             vault.addView(detail, MATCH, WRAP);
         }
         sw.setOnCheckedChangeListener((button, enabled) -> {
+            if (ShizukuMode.KEY.equals(key) && enabled) {
+                ShizukuMode.enable(this);
+                if (!prefs.getBoolean(key, false)) button.setChecked(false);
+                return;
+            }
             prefs.edit().putBoolean(key, enabled).apply();
             if (detail != null) detail.setVisibility(enabled ? View.VISIBLE : View.GONE);
         });
@@ -292,6 +297,9 @@ public final class Panel extends Activity {
         rule(vault);
         toggle("Inner screen", R.drawable.book, "inner", true, null);
         toggle("Cover screen", R.drawable.phone, "cover", true, null);
+        toggle("Shizuku mode", R.drawable.emerald, ShizukuMode.KEY, false, null);
+        caption(vault, prefs.getBoolean(ShizukuMode.KEY, false)
+                ? ShizukuMode.status() : "Optional early Home and unlock detection.");
         LinearLayout times = box(false);
         times.setPadding(dp(9), dp(10), dp(9), 0);
         timing(times, "Minimum blackout", "minimum", 200, 750);
@@ -370,12 +378,14 @@ public final class Panel extends Activity {
 
     @Override protected void onResume() {
         super.onResume();
+        ShizukuMode.panelChanged = this::renderControls;
         getSystemService(AccessibilityManager.class).addAccessibilityServicesStateChangeListener(
                 getMainExecutor(), servicesChanged);
         renderControls();
     }
 
     @Override protected void onPause() {
+        ShizukuMode.panelChanged = null;
         getSystemService(AccessibilityManager.class).removeAccessibilityServicesStateChangeListener(servicesChanged);
         vault.removeCallbacks(expire);
         super.onPause();

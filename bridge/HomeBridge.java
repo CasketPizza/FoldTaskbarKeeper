@@ -27,6 +27,7 @@ public final class HomeBridge extends AccessibilityService {
     private ComponentName target;
     private Intent launch;
     private final Transition transition = new Transition(this);
+    private ShizukuMode mode;
     private boolean awaitingTarget;
     // Separate from "bridge": a count update must never fire the preference
     // listener that clears a transition and reconfigures the target.
@@ -40,6 +41,7 @@ public final class HomeBridge extends AccessibilityService {
     private final SharedPreferences.OnSharedPreferenceChangeListener changed = (p, key) -> {
         transition.clear();
         if ("target".equals(key)) configureTarget();
+        if (ShizukuMode.KEY.equals(key)) mode.refresh();
     };
 
     private void configureTarget() {
@@ -52,15 +54,24 @@ public final class HomeBridge extends AccessibilityService {
         setServiceInfo(info);
     }
     private long lastStart;
+    private long lastHomeKey;
+    private final android.os.Handler main = new android.os.Handler(android.os.Looper.getMainLooper());
+    private final Runnable confirmSettledHome = () -> mode.checkHome(false);
     private boolean listening;
     private final BroadcastReceiver homeKey = new BroadcastReceiver() {
         @Override public void onReceive(Context context, Intent intent) {
             if (Intent.ACTION_SCREEN_OFF.equals(intent.getAction())) {
+                main.removeCallbacks(confirmSettledHome);
+                lastHomeKey = 0;
                 awaitingTarget = false;
                 transition.clear();
+            } else if (Intent.ACTION_USER_PRESENT.equals(intent.getAction())) {
+                Log.d(TAG, "User present");
+                mode.checkHome(true);
             } else if ("homekey".equals(intent.getStringExtra("reason")) && allowed()) {
+                lastHomeKey = SystemClock.uptimeMillis();
                 // A second physical press is a new request, unlike repeated window notifications.
-                awaitingTarget = false;
+                if (SystemClock.uptimeMillis() - lastStart >= 180) awaitingTarget = false;
                 transition.begin();
             }
         }
@@ -69,10 +80,13 @@ public final class HomeBridge extends AccessibilityService {
     @Override protected void onServiceConnected() {
         stats(this); // Start the small preferences read before the first redirect.
         configureTarget();
+        if (mode == null) mode = new ShizukuMode(this);
+        mode.start();
         RedirectTile.prefs(this).registerOnSharedPreferenceChangeListener(changed);
         if (!listening) {
             IntentFilter filter = new IntentFilter(Intent.ACTION_CLOSE_SYSTEM_DIALOGS);
             filter.addAction(Intent.ACTION_SCREEN_OFF);
+            filter.addAction(Intent.ACTION_USER_PRESENT);
             registerReceiver(homeKey, filter, Context.RECEIVER_NOT_EXPORTED);
             listening = true;
         }
@@ -90,6 +104,8 @@ public final class HomeBridge extends AccessibilityService {
     }
 
     @Override public void onDestroy() {
+        main.removeCallbacks(confirmSettledHome);
+        if (mode != null) mode.stop();
         if (listening) unregisterReceiver(homeKey);
         RedirectTile.prefs(this).unregisterOnSharedPreferenceChangeListener(changed);
         transition.clear();
@@ -120,20 +136,47 @@ public final class HomeBridge extends AccessibilityService {
             // acknowledgement of our own launch request consumes the pending flag.
             if (e.getEventTime() - lastStart <= 5000L) {
                 stats(this).edit().putLong("redirects", redirects(this) + 1).apply();
+                Log.d(TAG, "Target event after " + (e.getEventTime() - lastStart) + " ms");
             }
             return;
         }
         if (!ONE.equals(String.valueOf(e.getPackageName()))) return;
         String name = String.valueOf(e.getClassName());
-        if (!HOME_CLASS.equals(name) || !allowed()) return;
+        if (!HOME_CLASS.equals(name) || SystemClock.uptimeMillis() - e.getEventTime() > 1000) return;
+        // Samsung can deliver a stale One UI window event well after Square
+        // resumed. When the helper is ready, require a fresh foreground check.
+        if (!mode.checkHome(false)) requestHome("accessibility");
+    }
+
+    void watchHome(int reason) {
+        // Creating a new task can put the Home task in front for a single
+        // frame. Without an explicit Home press, wait for the stack to settle
+        // and re-read it instead of launching over the app being opened.
+        if (reason == ITaskWatch.TASK && SystemClock.uptimeMillis() - lastHomeKey > 350) {
+            if (!main.hasCallbacks(confirmSettledHome)) main.postDelayed(confirmSettledHome, 100);
+            return;
+        }
+        requestHome(switch (reason) {
+            case ITaskWatch.UNLOCK -> "Shizuku unlock";
+            case ITaskWatch.CONFIRMED -> "accessibility confirmed";
+            default -> "Shizuku task";
+        });
+    }
+
+    private void requestHome(String source) {
         long now = SystemClock.uptimeMillis();
-        if (now - lastStart < (awaitingTarget ? 1500 : 180) || now - e.getEventTime() > 1000) return;
+        if (now - lastStart < (awaitingTarget ? 1500 : 180)) {
+            Log.d(TAG, source + " duplicate +" + (now - lastStart) + " ms");
+            return;
+        }
+        if (!allowed()) return;
+        main.removeCallbacks(confirmSettledHome);
         lastStart = now;
         awaitingTarget = true;
         transition.begin();
         try {
             startActivity(launch, ActivityOptions.makeCustomAnimation(this, 0, 0).toBundle());
-            Log.i(TAG, "Requested selected launcher");
+            Log.i(TAG, "Requested selected launcher via " + source);
         } catch (RuntimeException ex) {
             awaitingTarget = false;
             transition.clear();

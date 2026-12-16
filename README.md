@@ -15,6 +15,12 @@ On the Galaxy Z Fold5, switching the default home app away from One UI Home disa
 
 No root, ADB, Shizuku or PC is needed to use the app.
 
+## Optional Shizuku mode (1.8.0 trial branch)
+
+The download above is the stable 1.7.3 release. To try this branch, build it from source. Start [Shizuku](https://shizuku.rikka.app/) v13 or newer in ADB mode as the main Android user, enable Keeper in Accessibility, then turn on **Shizuku mode** and approve its prompt. Look for **Shizuku active**. Turn the switch off to return to Accessibility alone.
+
+The helper listens for task focus changes and checks the foreground task on unlock. It reads the top task on the default display, checks whether the owner’s One UI Home is focused and sends Keeper a Home signal. Other apps’ names and task contents are not sent to Keeper or stored. Keeper still needs Accessibility to start the launcher, handle the transition and count arrivals. If Shizuku stops, Keeper falls back to Accessibility. After a reboot, restart Shizuku to restore acceleration.
+
 ## Set up
 
 1. Install your preferred launcher. In **Settings → Apps → Choose default apps → Home app**, select **One UI Home**.
@@ -59,6 +65,6 @@ On Windows, install Android SDK Platform `android-37.0` and Build Tools `36.1.0`
 powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 ```
 
-The script compiles the Java sources and packaged resources, signs the APK and verifies it. It writes `FoldTaskbarKeeper.apk` to the project root. A new checkout generates its own signing key and password file in `private/`. Keep both for updates. A locally signed build cannot update the GitHub release in place.
+The script downloads checksum-pinned [Shizuku API 13.1.5](bridge/res/raw/shizuku_license.txt) and AndroidX annotations on the first build. `stubs/` supplies compile-only Android framework signatures for the Shizuku process. The script compiles the Java sources and packaged resources, signs the APK and verifies it. It writes `FoldTaskbarKeeper.apk` to the project root. A new checkout generates its own signing key and password file in `private/`. Keep both for updates. A locally signed build cannot update the GitHub release in place.
 
 The pixel artwork is already included. To regenerate it, install Pillow and NumPy and run `python pixel_art.py`. The UI uses [Jersey 10](bridge/res/raw/jersey_license.txt); the title uses [Cinzel](tools/lettering/cinzel.txt) and [Uncial Antiqua](tools/lettering/uncialantiqua.txt). Each font is distributed under the SIL Open Font License 1.1.
