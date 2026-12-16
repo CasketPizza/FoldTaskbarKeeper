@@ -42,7 +42,6 @@ public final class Panel extends Activity {
     private static final int MATCH = ViewGroup.LayoutParams.MATCH_PARENT;
     private static final int WRAP = ViewGroup.LayoutParams.WRAP_CONTENT;
     private LinearLayout vault;
-    private ScrollView scroll;
     private SharedPreferences prefs;
     private Typeface pixel;
     private boolean compact;
@@ -364,12 +363,20 @@ public final class Panel extends Activity {
         BitmapDrawable wall = (BitmapDrawable) sprite(R.drawable.masonry);
         wall.setTileModeXY(Shader.TileMode.REPEAT, Shader.TileMode.REPEAT);
         root.setBackground(wall);
-        int width = getResources().getConfiguration().screenWidthDp;
-        int panel = Math.min(524, width - 20);
+        int safeTypes = WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout();
+        android.view.WindowMetrics window = getWindowManager().getCurrentWindowMetrics();
+        Insets bars = window.getWindowInsets().getInsets(safeTypes);
+        int available = window.getBounds().width() - bars.left - bars.right;
+        int panel = Math.min(524, Math.round(available / getResources().getDisplayMetrics().density) - 20);
         compact = panel < 456;
-        scroll = new ScrollView(this);
+        ScrollView scroll = new ScrollView(this);
         scroll.setFillViewport(true);
-        scroll.setVerticalScrollBarEnabled(false);
+        scroll.setVerticalScrollBarEnabled(true);
+        scroll.setScrollbarFadingEnabled(false);
+        scroll.setScrollBarSize(dp(4));
+        scroll.setVerticalScrollbarThumbDrawable(new ColorDrawable(0xFFBA9652));
+        // Keep the scroll child full width so a drag on either brick margin
+        // works too. Only the artwork and controls have a maximum width.
         LinearLayout body = box(false);
         body.setGravity(Gravity.CENTER);
         body.setPadding(0, dp(12), 0, dp(12));
@@ -383,13 +390,13 @@ public final class Panel extends Activity {
             if (gravity == Gravity.RIGHT) torch.setScaleX(-1);
             header.addView(torch, new FrameLayout.LayoutParams(dp(panel / 5), MATCH, gravity));
         }
-        body.addView(header, MATCH, dp(high));
+        body.addView(header, dp(panel), dp(high));
         vault = slab();
-        body.addView(vault, MATCH, WRAP);
+        body.addView(vault, dp(panel), WRAP);
         scroll.addView(body, MATCH, WRAP);
-        root.addView(scroll, new FrameLayout.LayoutParams(dp(panel), MATCH, Gravity.CENTER));
+        root.addView(scroll, MATCH, MATCH);
         root.setOnApplyWindowInsetsListener((v, insets) -> {
-            Insets safe = insets.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
+            Insets safe = insets.getInsets(safeTypes);
             v.setPadding(safe.left, safe.top, safe.right, safe.bottom);
             return insets;
         });
