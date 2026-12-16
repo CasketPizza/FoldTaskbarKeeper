@@ -11,7 +11,7 @@
   · <a href="#build-from-source">Build from source</a>
 </p>
 
-On the Galaxy Z Fold5, switching the default home app away from One UI Home disables Samsung’s taskbar. Keeper leaves **One UI Home as the default** and opens your chosen launcher when the home screen appears. Samsung still supplies the taskbar, its favorites and Recents.
+Fold Taskbar Keeper is designed for the **Samsung Galaxy Z Fold series**. Choosing a third-party launcher as the default home app can disable Samsung’s taskbar. Keeper leaves **One UI Home as the default** and opens your preferred launcher when the home screen appears. Samsung still supplies the taskbar, its favorites and Recents.
 
 No root, ADB, Shizuku or PC is needed to use the app.
 
@@ -27,7 +27,7 @@ The helper listens for task focus changes and checks the foreground task on unlo
 2. Unfold your phone and turn on **Settings → Display → Taskbar**.
 3. Install [FoldTaskbarKeeper.apk](https://github.com/CasketPizza/FoldTaskbarKeeper/releases/latest/download/FoldTaskbarKeeper.apk) and open it.
 4. Tap **Accessibility → Installed apps → Fold Taskbar Keeper** and enable the service. Return to Keeper to see the controls.
-5. Select your launcher, then press **Home**. Square Home is preselected if available.
+5. Choose your preferred launcher in Keeper, then press **Home**.
 
 <p align="center">
   <img src="KeeperSetup.png" width="390" alt="First-run instructions, the Accessibility button and an explanation of optional Shizuku mode">
@@ -47,7 +47,9 @@ To go back to the stock experience, turn off **Fold Taskbar Keeper** under **Acc
 
 ## Compatibility
 
-The APK requires **Android 14 or later**. Tested on a **Galaxy Z Fold5 (SM-F946B), Android 17 / One UI 9**, using **Square Home** and three-button navigation. The native taskbar is on the inner screen. The cover screen keeps its normal navigation.
+Keeper requires **Android 14 or later** and Samsung’s native taskbar. The taskbar appears on the inner screen. The cover screen keeps its normal navigation.
+
+**Tested on:** Galaxy Z Fold 5 with Square Home, Android 17 / One UI 9 and three-button navigation.
 
 This workaround depends on Samsung’s One UI Home window events. Other firmware versions may behave differently. Launchers that require the default Home role may not work. If Keeper reports **Setup required**, check that One UI Home is still the default and that the selected launcher is installed.
 
