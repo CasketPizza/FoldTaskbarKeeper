@@ -53,7 +53,8 @@ if ((Get-FileHash $annotations).Hash -ne '97dc45afefe3a1e421da42b8b6e9f90491477c
     throw 'Invalid AndroidX annotation checksum'
 }
 run "$bt\aidl.exe" "-p$env:ANDROID_HOME\platforms\android-37.0\framework.aidl" "bridge\local\fold\squarebridge\ITaskWatch.aidl" "$gen\ITaskWatch.java"
-run "$jdk\javac.exe" --release 17 -classpath $jar -d "$out\stubs" stubs/ActivityTaskManager.java stubs/TaskStackListener.java
+$stubs = (Get-ChildItem stubs -Filter '*.java').FullName
+run "$jdk\javac.exe" --release 17 -classpath $jar -d "$out\stubs" @stubs
 $sources = (Get-ChildItem bridge -Filter '*.java').FullName
 run "$jdk\javac.exe" -encoding UTF-8 --release 17 -classpath "$jar;$annotations;$out\stubs;$($libs -join ';')" -d "$out\classes" "$gen\R.java" "$gen\ITaskWatch.java" @sources
 run "$jdk\jar.exe" cf "$out\classes.jar" -C "$out\classes" .

@@ -8,7 +8,9 @@ oneway interface ITaskWatch {
     const int UNLOCK = 3;
     const int FAILED = 4;
     const int CONFIRMED = 5;
+    const int SETTLED_HOME = 6;
     void start(in Messenger events) = 0;
-    void checkHome(boolean unlock) = 1;
+    // Zero: immediate check. Positive: wake cycle. Negative: post-launch check.
+    void checkHome(int cycle) = 1;
     void destroy() = 16777114;
 }

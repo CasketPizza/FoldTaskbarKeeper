@@ -72,7 +72,7 @@ final class ShizukuMode {
         this.service = service;
         args = new Shizuku.UserServiceArgs(new ComponentName(service,
                 service.getPackageName() + ".TaskWatch"))
-                .daemon(false).processNameSuffix("home_watch").version(15);
+                .daemon(false).processNameSuffix("home_watch").version(17);
     }
 
     private final Shizuku.OnBinderReceivedListener received = this::refresh;
@@ -110,7 +110,18 @@ final class ShizukuMode {
         return listening && RedirectTile.prefs(service).getBoolean(KEY, false);
     }
 
-    private final Runnable timeout = () -> disconnect(true);
+    private final Runnable timeout = () -> {
+        Log.w(TAG, "Helper connection timed out");
+        disconnect(true);
+    };
+
+    // Android can suspend the helper during a bind while the phone is asleep.
+    // Retry on user activity, not on a permanent background timer.
+    void reconnectIfNeeded() {
+        if (enabled() && connection == null && Shizuku.pingBinder()) refresh();
+    }
+
+    boolean active() { return enabled() && ready && watch != null; }
 
     void refresh() {
         if (!enabled()) {
@@ -143,9 +154,10 @@ final class ShizukuMode {
                             case ITaskWatch.TASK:
                             case ITaskWatch.UNLOCK:
                             case ITaskWatch.CONFIRMED:
+                            case ITaskWatch.SETTLED_HOME:
                                 int age = (int) SystemClock.uptimeMillis() - message.arg1;
-                                if (age >= 0 && age < 350) {
-                                    service.watchHome(message.what);
+                                if (age >= 0 && age < (message.what == ITaskWatch.SETTLED_HOME ? 80 : 350)) {
+                                    service.watchHome(message.what, message.arg2);
                                 }
                                 break;
                         }
@@ -166,10 +178,10 @@ final class ShizukuMode {
         }
     }
 
-    boolean checkHome(boolean unlock) {
-        if (!enabled() || !ready || watch == null) return false;
+    boolean checkHome(int cycle) {
+        if (!active()) return false;
         try {
-            watch.checkHome(unlock);
+            watch.checkHome(cycle);
             return true;
         }
         catch (RemoteException failure) { disconnect(true); }
