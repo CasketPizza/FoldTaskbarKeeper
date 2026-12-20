@@ -35,7 +35,9 @@ Standard mode needs only Android Accessibility. **Optional Shizuku mode** can de
 2. Leave Keeper’s Accessibility service enabled. Turn on **Shizuku mode** beside the blue sapphire and approve the request.
 3. Check for **Shizuku active**. If Shizuku stops, Keeper falls back to Accessibility. Restart Shizuku after reboot to restore acceleration.
 
-The [Shizuku helper](bridge/TaskWatch.java) listens for task focus changes and checks the foreground task after unlock. It checks whether One UI Home is focused on the main display and sends Keeper a Home signal. It does not forward or store other apps’ names or task contents. Keeper still uses Accessibility to open your launcher, handle the transition and count arrivals.
+The [Shizuku helper](bridge/TaskWatch.java) listens for task focus changes. After unlock, it checks whether the same One UI Home task is visible and focused twice, 180 ms apart. This lets you resume an app without an automatic jump to your launcher. If your launcher opens and immediately closes, Keeper can retry once after confirming One UI Home is back in front.
+
+The helper does not forward or store other apps’ names or task contents. Keeper still uses Accessibility to open your launcher, handle the transition and count arrivals.
 
 ## Everyday controls
 
